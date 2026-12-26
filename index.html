@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Life Assistant is a clean, responsive personal productivity dashboard for tasks, study, habits, notes, and scheduling.">
+  <meta name="theme-color" content="#0f172a">
+  <title>AI Life Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/>
+            <path d="M18.5 15.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          AI Life Assistant
+          <span>Productivity, simplified</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Main menu">
+        <p class="nav-label">Menu</p>
+        <a class="nav-item active" href="#dashboard" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="#ai-assistant" data-view="ai-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M18.5 15.8l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></svg>
+          AI Assistant
+        </a>
+        <a class="nav-item" href="#tasks" data-view="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
+          Tasks
+        </a>
+        <a class="nav-item" href="#study-planner" data-view="study-planner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M9.5 6h6"/></svg>
+          Study Planner
+        </a>
+        <a class="nav-item" href="#notes" data-view="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+          Notes
+        </a>
+        <a class="nav-item" href="#habit-tracker" data-view="habit-tracker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+          Habit Tracker
+        </a>
+        <a class="nav-item" href="#calendar" data-view="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          Calendar
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tip-card">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M12 17v4M9 20h6"/></svg>
+          </div>
+          <div>
+            <strong>Daily tip</strong>
+            <p>Do your hardest task before lunch. Momentum is easier to keep than to find.</p>
+          </div>
+        </div>
+        <div class="sidebar-profile">
+          <div class="avatar" aria-hidden="true">TH</div>
+          <div>
+            <strong>Tamanna Hooda</strong>
+            <span>tamanna@example.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <strong id="breadcrumbPage">Dashboard</strong>
+          <span class="crumb-separator" aria-hidden="true">/</span>
+          <span id="breadcrumbSub">Overview</span>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="date-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span id="currentDate"></span>
+          </div>
+          <button class="icon-button" id="notificationsButton" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+          <div class="profile-chip">
+            <div class="avatar" aria-hidden="true">TH</div>
+            <div class="profile-text">
+              <strong>Tamanna</strong>
+              <span>Productivity</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-dashboard" aria-labelledby="welcomeTitle">
+          <div class="welcome">
+            <div class="welcome-content">
+              <p class="welcome-date" id="welcomeDate"></p>
+              <p class="welcome-greeting"><span class="greeting-dot" aria-hidden="true"></span><span id="greeting">Good morning</span>, Tamanna</p>
+              <h1 id="welcomeTitle">Your Smart Life Assistant</h1>
+              <p class="welcome-subtitle">Plan your day, build better habits, and stay focused—one gentle step at a time.</p>
+              <div class="welcome-actions">
+                <button class="btn btn-primary" id="scrollSchedule" type="button">
+                  View today's schedule
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </button>
+                <button class="btn btn-ghost" id="focusTaskInput" type="button">Add a quick task</button>
+              </div>
+            </div>
+
+            <div class="welcome-visual">
+              <div class="focus-card">
+                <div class="focus-top">
+                  <span>Today's focus</span>
+                  <span class="live-dot" aria-hidden="true"></span>
+                </div>
+                <strong>Finish the project proposal</strong>
+                <div class="ring-wrap">
+                  <div class="ring" role="img" aria-label="72 percent of today's focus complete"><span>72%</span></div>
+                  <div class="ring-copy">
+                    <strong>On track</strong>
+                    You've completed 2 of 3 focus tasks.
+                  </div>
+                </div>
+                <div class="focus-foot">
+                  <span>Deep work block</span>
+                  <span>12 min left</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section class="stats-grid" aria-label="Daily summary">
+            <article class="stat-card">
+              <div class="stat-icon indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Tasks</span>
+                <p class="stat-value"><span id="totalTasks">12</span><span class="stat-unit">tasks</span></p>
+                <span class="stat-meta"><span class="trend">+2</span> new this week</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Completed Tasks</span>
+                <p class="stat-value"><span id="completedTasks">7</span><span class="stat-unit">done</span></p>
+                <span class="stat-meta"><span id="completionRate">58%</span> of your tasks</span>
+                <div class="stat-progress" aria-hidden="true"><span id="completionBar" style="width:58%"></span></div>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Study Hours</span>
+                <p class="stat-value"><span id="studyHours">12.5</span><span class="stat-unit">hrs</span></p>
+                <span class="stat-meta"><span class="trend">+2.5</span> above weekly goal</span>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Daily Habits</span>
+                <p class="stat-value"><span>4</span><span class="stat-unit">/ 6</span></p>
+                <span class="stat-meta">2 habits to go</span>
+                <div class="stat-progress" aria-hidden="true"><span style="width:67%"></span></div>
+              </div>
+            </article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="card schedule-card" aria-labelledby="scheduleTitle">
+              <div class="card-header">
+                <div>
+                  <h2 id="scheduleTitle">Today's Schedule</h2>
+                  <p class="card-subtitle">A gentle plan for your day</p>
+                </div>
+                <button class="text-button" id="goCalendar" type="button">
+                  Calendar
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </button>
+              </div>
+              <div class="schedule-list" id="scheduleList"></div>
+            </section>
+
+            <section class="card quick-card" aria-labelledby="quickTitle">
+              <div class="card-header">
+                <div>
+                  <h2 id="quickTitle">Quick Tasks</h2>
+                  <p class="card-subtitle" id="quickTaskSummary">3 of 5 complete</p>
+                </div>
+                <span class="mini-pill" id="quickTaskCount">5</span>
+              </div>
+              <ul class="quick-task-list" id="quickTaskList"></ul>
+              <form class="quick-add" id="quickTaskForm">
+                <label class="sr-only" for="quickTaskInput">New quick task</label>
+                <input id="quickTaskInput" type="text" placeholder="Add a quick task..." maxlength="80" autocomplete="off">
+                <button class="add-button" type="submit" aria-label="Add quick task">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </form>
+              <p class="form-message" id="formMessage" role="status"></p>
+            </section>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>AI Life Assistant</span>
+          <span class="footer-dot" aria-hidden="true"></span>
+          <span>Sample data</span>
+          <span class="footer-spacer"></span>
+          <span>Built for your day</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
